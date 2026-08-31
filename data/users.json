@@ -1,0 +1,7 @@
+[
+  { "first_name": "Ana",   "last_name": "Souza",    "username_base": "ana_souza",   "password": "SenhaForte123!" },
+  { "first_name": "Bruno", "last_name": "Lima",     "username_base": "bruno_lima",  "password": "SenhaForte123!" },
+  { "first_name": "Carla", "last_name": "Ferreira", "username_base": "carla_f",     "password": "SenhaForte123!" },
+  { "first_name": "Diego", "last_name": "Alves",    "username_base": "diego_alves", "password": "SenhaForte123!" },
+  { "first_name": "Elena", "last_name": "Rocha",    "username_base": "elena_rocha", "password": "SenhaForte123!" }
+]

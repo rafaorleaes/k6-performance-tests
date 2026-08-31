@@ -1,0 +1,15 @@
+{
+  "name": "k6-performance-tests",
+  "version": "1.0.0",
+  "description": "Suite de testes de performance com k6: smoke, load, stress, spike, soak e um fluxo de API end-to-end.",
+  "scripts": {
+    "test:smoke": "k6 run tests/01-smoke.test.js",
+    "test:load": "k6 run tests/02-load.test.js",
+    "test:stress": "k6 run tests/03-stress.test.js",
+    "test:spike": "k6 run tests/04-spike.test.js",
+    "test:soak": "k6 run tests/05-soak.test.js",
+    "test:api": "k6 run scenarios/api-crud-flow.test.js"
+  },
+  "keywords": ["k6", "performance-testing", "load-testing", "qa", "javascript"],
+  "license": "MIT"
+}

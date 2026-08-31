@@ -1,0 +1,59 @@
+name: k6 Performance Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Permite rodar manualmente pela aba "Actions" escolhendo qual teste executar.
+  workflow_dispatch:
+    inputs:
+      test_file:
+        description: "Arquivo de teste a executar"
+        required: true
+        default: tests/02-load.test.js
+        type: choice
+        options:
+          - tests/01-smoke.test.js
+          - tests/02-load.test.js
+          - tests/03-stress.test.js
+          - tests/04-spike.test.js
+          - tests/05-soak.test.js
+          - scenarios/api-crud-flow.test.js
+
+jobs:
+  # A cada push/PR roda só o smoke: rápido e serve de quality gate.
+  smoke:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run smoke test
+        uses: grafana/run-k6-action@v1
+        with:
+          path: tests/01-smoke.test.js
+      - name: Upload relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-report-smoke
+          path: reports/
+
+  # Execução sob demanda do teste escolhido no dispatch.
+  on-demand:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run selected test
+        uses: grafana/run-k6-action@v1
+        with:
+          path: ${{ github.event.inputs.test_file }}
+      - name: Upload relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-report-on-demand
+          path: reports/

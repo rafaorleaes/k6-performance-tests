@@ -1,0 +1,10 @@
+# Relatórios gerados
+reports/*.html
+reports/*.json
+
+# Dependências (caso adicione ferramentas node)
+node_modules/
+
+# Sistema
+.DS_Store
+*.log
